@@ -23,13 +23,13 @@ export async function MovesCards({ startDate, endDate }: MovesCardsProps) {
                 title="Entradas no Período"
                 value={formatCurrency(inValue)}
                 icon={ArrowDownIcon}
-                description={`${inCount} movimentações`}
+                description={`${inCount} ${inCount != 1 ? "movimentações" : "movimentação"}`}
             />
             <SummaryCard
                 title="Saídas no Período"
                 value={formatCurrency(outValue)}
                 icon={ArrowUpIcon}
-                description={`${outCount} movimentações`}
+                description={`${outCount} ${outCount != 1 ? "movimentações" : "movimentação"}`}
             />
         </>
     )
