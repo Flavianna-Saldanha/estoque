@@ -1,6 +1,7 @@
 import { dashboardService } from "@/services/dashboard";
 import { MovesGraph } from "./moves-graph";
 import { MoveGraphItem } from "@/types/dashboard";
+import { formatDateToYYYYMMDD } from "@/lib/utils";
 
 interface MovesGraphContainerProps {
     startDate?: string;
@@ -17,10 +18,7 @@ export async function MovesGraphContainer({ startDate, endDate }: MovesGraphCont
     const end = new Date(endDate + 'T00:00:00');
 
     while (current <= end) {
-        const y = current.getFullYear();
-        const m = String(current.getMonth() + 1).padStart(2, '0');
-        const d = String(current.getDate()).padStart(2, '0');
-        const dateStr = `${y}-${m}-${d}`;
+				const dateStr = formatDateToYYYYMMDD(current);
 
         filledData.push({ date: dateStr, totalValue: dataMap.get(dateStr) || 0 });
         current.setDate(current.getDate() + 1);
