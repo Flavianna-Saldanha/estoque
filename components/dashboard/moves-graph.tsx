@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 
+import { fromCents } from "@/lib/utils"
 import { MoveGraphItem } from "@/types/dashboard"
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 
@@ -34,14 +35,14 @@ export function MovesGraph({ data }: MovesGraphProps) {
                             fontSize={12}
                             tickLine={false}
                             axisLine={false}
-                            tickFormatter={(value) => `R$ ${(value / 100).toFixed(0)}`}
+                            tickFormatter={(value) => `R$ ${fromCents(value).toFixed(0)}`}
                         />
                         <Tooltip
                             cursor={{ fill: "var(--primary)", opacity: 0.08 }}
                             animationDuration={180}
                             animationEasing="ease-out"
                             formatter={(value) => {
-                                return [`R$ ${(Number(value) / 100).toFixed(2)}`, 'Total'];
+                                return [`R$ ${fromCents(Number(value)).toFixed(2)}`, 'Total'];
                             }}
                             labelFormatter={(label) => {
                                 if (typeof label !== 'string') return label;
